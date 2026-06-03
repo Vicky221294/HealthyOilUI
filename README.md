@@ -2,10 +2,10 @@
 
 This repository is the parent workspace for the Healthy Oil end-to-end web application. The goal is to build a branded healthy oil shopping website with user registration, login, oil product cards, quantity selection, cart, checkout, and customer order history.
 
-The project should be built as two separately deployable applications under this parent project:
+The project should be built as separately deployable applications, similar to microservices, under this parent project:
 
-- `healthy-oil-web`: Frontend website and customer experience.
-- `healthy-oil-api`: Backend REST API, authentication integration, business logic, and database access.
+- `healthy-oil-web`: Angular frontend website and customer experience.
+- `healthy-oil-api`: Java Spring Boot REST API, authentication integration, business logic, and database access.
 - `healthy-oil-infra`: Infrastructure as code for AWS deployment.
 
 For local development, Docker Compose should run the API, database, and optional frontend dependencies together. For production, the frontend should be hosted on AWS behind CloudFront, the backend API should run on AWS ECS Fargate, and PostgreSQL should run on Amazon RDS.
@@ -17,11 +17,11 @@ Use this prompt when asking an AI coding assistant to build the project step by 
 ```text
 You are a senior full-stack software engineer helping me build the Healthy Oil Branding and Order Management Website from scratch.
 
-Build the project as an end-to-end production-style application with separate frontend and backend repositories/folders under the parent HealthyOilProject workspace.
+Build the project as an end-to-end production-style application with separate frontend and backend repositories/folders under the parent HealthyOilUI workspace.
 
 Project requirements:
-- Frontend app: healthy-oil-web.
-- Backend API app: healthy-oil-api.
+- Frontend app: healthy-oil-web using Angular.
+- Backend API app: healthy-oil-api using Java and Spring Boot.
 - Infrastructure app: healthy-oil-infra.
 - Frontend should show a professional healthy oil brand experience.
 - Users must be able to register, log in, view oil product cards, choose quantities, add items to cart, checkout, and view their orders.
@@ -32,8 +32,8 @@ Project requirements:
 - Keep the code clean, typed, tested, and easy for a new software engineer to learn from.
 
 Preferred technology:
-- Frontend: Next.js, React, TypeScript, Tailwind CSS, React Query or TanStack Query, Zod.
-- Backend: Node.js, NestJS, TypeScript, Prisma ORM, PostgreSQL, JWT/Cognito-compatible auth design.
+- Frontend: Angular, TypeScript, Angular Router, Angular Reactive Forms, Angular HttpClient, RxJS, Tailwind CSS or Angular Material.
+- Backend: Java 21, Spring Boot, Spring Web, Spring Security, Spring Data JPA, Hibernate, PostgreSQL, Flyway or Liquibase, JWT/Cognito-compatible auth design.
 - Local infrastructure: Docker Compose.
 - Cloud: AWS S3, CloudFront, ECS Fargate, ECR, RDS PostgreSQL, Secrets Manager, CloudWatch, Route 53, ACM, and Terraform or AWS CDK.
 - CI/CD: GitHub Actions.
@@ -45,7 +45,7 @@ Implementation style:
 - Add clear environment variable examples.
 - Do not skip Docker, database schema, seed data, authentication, cart, checkout, orders page, or deployment preparation.
 
-Start by creating the repository structure, then implement the backend API, then the frontend, then local Docker Compose, then AWS deployment infrastructure.
+Start by creating the repository structure, then implement the Java Spring Boot backend API, then the Angular frontend, then local Docker Compose, then AWS deployment infrastructure.
 ```
 
 ## Product Scope
@@ -98,35 +98,36 @@ For the first version, checkout can be implemented as a mock or cash-on-delivery
 
 ### Frontend
 
-- Next.js with App Router.
-- React.
+- Angular.
 - TypeScript.
+- Angular Router.
+- Angular Reactive Forms.
+- Angular HttpClient for API calls.
+- RxJS and Angular services/signals for state management.
 - Tailwind CSS.
-- TanStack Query for API data fetching and caching.
-- Zustand or React Context for cart state.
-- React Hook Form for forms.
-- Zod for frontend validation.
-- Vitest and React Testing Library for unit/component tests.
+- Jasmine/Karma or Jest for unit/component tests.
 - Playwright for end-to-end tests.
 
 ### Backend
 
-- Node.js.
-- NestJS.
-- TypeScript.
-- Prisma ORM.
+- Java 21.
+- Spring Boot.
+- Spring Web for REST APIs.
+- Spring Security for authentication and authorization.
+- Spring Data JPA and Hibernate.
 - PostgreSQL.
-- Passport/JWT authentication for local MVP.
+- Flyway or Liquibase for database migrations.
+- JWT authentication for local MVP.
 - AWS Cognito-ready auth boundary for production.
-- Jest for unit and integration tests.
-- Swagger/OpenAPI documentation.
+- JUnit 5, Mockito, and Testcontainers for unit and integration tests.
+- springdoc-openapi for Swagger/OpenAPI documentation.
 
 ### Database
 
 - PostgreSQL locally through Docker.
 - Amazon RDS PostgreSQL in production.
-- Prisma migrations for schema changes.
-- Seed script for initial oil products and health information.
+- Flyway or Liquibase migrations for schema changes.
+- Seed migration or Spring Boot data loader for initial oil products and health information.
 
 ### Infrastructure
 
@@ -134,8 +135,7 @@ For the first version, checkout can be implemented as a mock or cash-on-delivery
 - AWS ECR for API container image storage.
 - AWS ECS Fargate for backend API hosting.
 - AWS Application Load Balancer for routing to the API.
-- AWS S3 and CloudFront for frontend hosting if the frontend is statically exported.
-- AWS Amplify or ECS can be considered if server-side rendering is required for Next.js.
+- AWS S3 and CloudFront for Angular static frontend hosting.
 - AWS RDS PostgreSQL for production database.
 - AWS Secrets Manager for secrets.
 - AWS CloudWatch for logs and monitoring.
@@ -146,7 +146,7 @@ For the first version, checkout can be implemented as a mock or cash-on-delivery
 ## Repository Structure
 
 ```text
-HealthyOilProject/
+HealthyOilUI/
   README.md
   docker-compose.yml
   .gitignore
@@ -155,37 +155,53 @@ HealthyOilProject/
   healthy-oil-web/
     README.md
     package.json
-    next.config.js
+    angular.json
+    tsconfig.json
     src/
       app/
-      components/
-      features/
-      lib/
-      styles/
-      types/
+        core/
+        shared/
+        features/
+          auth/
+          oils/
+          cart/
+          checkout/
+          orders/
+          profile/
+        app.routes.ts
+      assets/
+      styles.css
     tests/
     Dockerfile
     .env.example
 
   healthy-oil-api/
     README.md
-    package.json
+    pom.xml
     src/
-      main.ts
-      app.module.ts
-      auth/
-      users/
-      oils/
-      cart/
-      checkout/
-      orders/
-      health/
-      common/
-    prisma/
-      schema.prisma
-      migrations/
-      seed.ts
-    test/
+      main/
+        java/
+          com/
+            healthyoil/
+              api/
+                HealthyOilApiApplication.java
+                auth/
+                users/
+                oils/
+                cart/
+                checkout/
+                orders/
+                health/
+                common/
+        resources/
+          application.yml
+          db/
+            migration/
+      test/
+        java/
+          com/
+            healthyoil/
+              api/
     Dockerfile
     .env.example
 
@@ -434,7 +450,7 @@ http://localhost:4000/api
 - `/register`
   - Registration form.
 
-- `/oils/[slug]`
+- `/oils/:slug`
   - Product detail page with health information and add-to-cart.
 
 ### Authenticated Customer Pages
@@ -453,7 +469,7 @@ http://localhost:4000/api
 - `/orders`
   - Customer order list.
 
-- `/orders/[id]`
+- `/orders/:id`
   - Order details.
 
 - `/profile`
@@ -472,6 +488,9 @@ http://localhost:4000/api
 ### Prerequisites
 
 - Node.js LTS.
+- Angular CLI.
+- Java 21.
+- Maven.
 - Docker Desktop.
 - Git.
 - AWS CLI for deployment phase.
@@ -488,7 +507,7 @@ The root `docker-compose.yml` should eventually run:
 
 Example local ports:
 
-- Frontend: `http://localhost:3000`
+- Frontend: `http://localhost:4200`
 - Backend API: `http://localhost:4000/api`
 - PostgreSQL: `localhost:5432`
 
@@ -503,27 +522,32 @@ POSTGRES_DB=healthy_oil_db
 POSTGRES_PORT=5432
 
 API_PORT=4000
-DATABASE_URL=postgresql://healthy_oil:healthy_oil_password@postgres:5432/healthy_oil_db
+SPRING_DATASOURCE_URL=jdbc:postgresql://postgres:5432/healthy_oil_db
+SPRING_DATASOURCE_USERNAME=healthy_oil
+SPRING_DATASOURCE_PASSWORD=healthy_oil_password
 JWT_SECRET=replace_me_for_local_development
 JWT_EXPIRES_IN=1d
+CORS_ALLOWED_ORIGINS=http://localhost:4200
 
-NEXT_PUBLIC_API_BASE_URL=http://localhost:4000/api
+API_BASE_URL=http://localhost:4000/api
 ```
 
 Backend `.env.example`:
 
 ```text
-PORT=4000
-DATABASE_URL=postgresql://healthy_oil:healthy_oil_password@localhost:5432/healthy_oil_db
+SERVER_PORT=4000
+SPRING_DATASOURCE_URL=jdbc:postgresql://localhost:5432/healthy_oil_db
+SPRING_DATASOURCE_USERNAME=healthy_oil
+SPRING_DATASOURCE_PASSWORD=healthy_oil_password
 JWT_SECRET=replace_me_for_local_development
 JWT_EXPIRES_IN=1d
-CORS_ORIGIN=http://localhost:3000
+CORS_ALLOWED_ORIGINS=http://localhost:4200
 ```
 
 Frontend `.env.example`:
 
 ```text
-NEXT_PUBLIC_API_BASE_URL=http://localhost:4000/api
+API_BASE_URL=http://localhost:4000/api
 ```
 
 ## Implementation Plan
@@ -555,15 +579,15 @@ Goal: Build the backend foundation.
 
 Steps:
 
-1. Initialize NestJS backend with TypeScript.
-2. Add Prisma.
+1. Initialize Spring Boot backend with Java 21.
+2. Add Spring Web, Spring Security, Spring Data JPA, PostgreSQL driver, and validation dependencies.
 3. Add PostgreSQL connection.
-4. Create Prisma schema.
+4. Create JPA entities and repositories.
 5. Add first database migration.
-6. Add database seed script.
+6. Add database seed migration or data loader.
 7. Add Swagger/OpenAPI docs.
 8. Add health check route.
-9. Add global validation pipe.
+9. Add request DTO validation.
 10. Add global error response structure.
 
 Deliverable:
@@ -576,13 +600,13 @@ Goal: Create the oil, health information, user, cart, and order schema.
 
 Steps:
 
-1. Create `User` model.
-2. Create `Oil` model.
-3. Create `OilHealthInfo` model.
-4. Create `Cart` model.
-5. Create `CartItem` model.
-6. Create `Order` model.
-7. Create `OrderItem` model.
+1. Create `User` entity.
+2. Create `Oil` entity.
+3. Create `OilHealthInfo` entity.
+4. Create `Cart` entity.
+5. Create `CartItem` entity.
+6. Create `Order` entity.
+7. Create `OrderItem` entity.
 8. Add indexes for email, oil slug, user orders, and cart lookup.
 9. Add seed oils:
    - Cold Pressed Coconut Oil.
@@ -602,12 +626,12 @@ Goal: Allow customers to register, log in, and access protected APIs.
 
 Steps:
 
-1. Add password hashing with bcrypt or argon2.
+1. Add password hashing with BCrypt.
 2. Create registration API.
 3. Create login API.
 4. Create JWT access token generation.
-5. Create auth guard.
-6. Create current-user decorator.
+5. Create Spring Security JWT filter.
+6. Create current-user helper/service.
 7. Create `GET /auth/me`.
 8. Add backend validation for auth DTOs.
 9. Add tests for register and login.
@@ -623,7 +647,7 @@ Goal: Serve oil product cards and health information.
 
 Steps:
 
-1. Create oils module.
+1. Create oils controller, service, repository, and DTOs.
 2. Create `GET /oils`.
 3. Create `GET /oils/:slug`.
 4. Include health information in oil responses.
@@ -643,7 +667,7 @@ Goal: Let users build a cart before checkout.
 
 Steps:
 
-1. Create cart module.
+1. Create cart controller, service, repository, and DTOs.
 2. Create active cart lookup per user.
 3. Add item to cart.
 4. Update item quantity.
@@ -663,7 +687,7 @@ Goal: Convert a cart into an order.
 
 Steps:
 
-1. Create checkout module.
+1. Create checkout controller, service, repository, and DTOs.
 2. Validate shipping address.
 3. Calculate subtotal, tax, shipping fee, and total.
 4. Create order.
@@ -685,15 +709,15 @@ Goal: Create the customer-facing web app foundation.
 
 Steps:
 
-1. Initialize Next.js with TypeScript.
+1. Initialize Angular with TypeScript.
 2. Add Tailwind CSS.
-3. Add app layout.
+3. Add app shell layout and Angular routes.
 4. Add brand colors, typography, and spacing rules.
-5. Add API client.
-6. Add TanStack Query.
-7. Add form handling.
+5. Add Angular API services using HttpClient.
+6. Add RxJS-based data loading and caching helpers.
+7. Add Reactive Forms setup.
 8. Add auth token storage strategy.
-9. Add route protection helpers.
+9. Add Angular route guards.
 10. Add basic test setup.
 
 Deliverable:
@@ -969,9 +993,9 @@ Acceptance criteria:
 
 Stories:
 
-- HOB-2.1: Initialize NestJS API.
-- HOB-2.2: Configure TypeScript, linting, and formatting.
-- HOB-2.3: Configure Prisma.
+- HOB-2.1: Initialize Spring Boot API.
+- HOB-2.2: Configure Java formatting, linting, and build standards.
+- HOB-2.3: Configure Flyway or Liquibase migrations.
 - HOB-2.4: Connect API to PostgreSQL.
 - HOB-2.5: Add health check endpoint.
 - HOB-2.6: Add Swagger/OpenAPI.
@@ -988,7 +1012,7 @@ Acceptance criteria:
 
 Stories:
 
-- HOB-3.1: Design Prisma schema.
+- HOB-3.1: Design relational database schema and JPA entities.
 - HOB-3.2: Add user table.
 - HOB-3.3: Add oil table.
 - HOB-3.4: Add oil health information table.
@@ -1083,7 +1107,7 @@ Acceptance criteria:
 
 Stories:
 
-- HOB-8.1: Initialize Next.js frontend.
+- HOB-8.1: Initialize Angular frontend.
 - HOB-8.2: Add Tailwind CSS.
 - HOB-8.3: Create app layout.
 - HOB-8.4: Create API client.
@@ -1386,7 +1410,7 @@ Start with these immediate tasks:
 2. Create root `.env.example`.
 3. Create `docker-compose.yml` with PostgreSQL.
 4. Scaffold `healthy-oil-api`.
-5. Add Prisma schema and migrations.
+5. Add JPA entities and database migrations.
 6. Seed oil product data.
 7. Scaffold `healthy-oil-web`.
 8. Build catalog page from API.
