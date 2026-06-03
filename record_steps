@@ -1,0 +1,46 @@
+Healthy Oil Project Implementation Record
+
+1. Inspected the repository state.
+   - Confirmed the workspace currently contains README.md as the only project file.
+   - Confirmed the Git working tree was clean on branch main.
+   - Checked local tooling:
+     - Node.js: v16.20.1
+     - Java: 17.0.4.1
+     - Maven: 3.8.5
+   - Noted that README targets Java 21, while the local machine currently has Java 17.
+
+2. Added root development setup files.
+   - Created .gitignore for OS files, local env files, Angular outputs, Maven outputs, and local Docker data.
+   - Created .env.example with PostgreSQL, Spring Boot API, JWT, CORS, and frontend API base URL settings.
+   - Created docker-compose.yml with PostgreSQL, backend API, and frontend web services.
+
+3. Scaffolded the Spring Boot backend in healthy-oil-api.
+   - Added Maven pom.xml with Spring Boot Web, Security, Data JPA, Validation, Actuator, Flyway, PostgreSQL, JWT, OpenAPI, and test dependencies.
+   - Added backend Dockerfile and .env.example.
+   - Added application.yml with server, datasource, JPA, Flyway, JWT, CORS, and actuator settings.
+   - Added the main HealthyOilApiApplication class.
+   - Added common BaseEntity, ApiError, and GlobalExceptionHandler.
+   - Added user model, role enum, and repository.
+   - Added auth register/login/me APIs with BCrypt password hashing and JWT token generation.
+   - Added JWT authentication filter and Spring Security configuration.
+   - Added oil catalog entities, repository, service, and public list/detail APIs.
+   - Added cart entities, repositories, service, and authenticated cart APIs.
+   - Added checkout service/API that converts an active cart into a pending order.
+   - Added order entities, repository, and authenticated order list/detail APIs.
+   - Added health endpoint at /api/health.
+   - Added Flyway migrations for schema creation and seed oil catalog data.
+   - Added a starter Spring Boot context test.
+
+4. Scaffolded the Angular frontend in healthy-oil-web.
+   - Added Angular project metadata: package.json, angular.json, tsconfig files, Dockerfile, nginx.conf, and .env.example.
+   - Added Angular bootstrap files with standalone components, router configuration, and HttpClient.
+   - Added environment API base URL configuration.
+   - Added auth service, JWT HTTP interceptor, and route guard.
+   - Added API services for oils, cart, checkout, and orders.
+   - Added shared header navigation with logged-in and logged-out states.
+   - Added customer pages for catalog, login, registration, oil detail, cart, checkout, orders, and profile.
+   - Added responsive base styling in src/styles.css.
+
+5. Tightened early implementation details before verification.
+   - Adjusted Spring Security CORS wiring to use the configured CORS bean.
+   - Made cart loading transactional because it may create the user's active cart if one does not exist yet.
